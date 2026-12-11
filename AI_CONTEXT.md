@@ -7,7 +7,7 @@
 1. Read this file and the task at hand.
 2. Read the closest code, tests, and API schemas before making a change.
 3. Keep changes on a branch. Run the checks that cover the change.
-4. Ask for explicit approval before a merge or deployment.
+4. Merge into `dev` once the checks pass. Merging into `main` and deploying need Yuki's approval (see the branch and merge rule).
 
 ## Commands
 
@@ -42,12 +42,17 @@ The service has no application authentication. Keep it on a private network and 
 - Zod schemas and their route handlers define the supported HTTP contract. Update code, schema, tests, and generated OpenAPI output together when the API changes.
 - `README.md` documents supported local use. This file records stable operating context; neither document is a task tracker or product-status log.
 - Product strategy and personal working notes are external optional context. Do not copy private or changing status into this repository. When that context is unavailable, proceed from repository evidence or ask for direction.
-- Write durable technical changes to the repository and commit them on the working branch. Record non-code decisions only in their approved knowledge-base location when one is available. Do not merge, deploy, publish, rotate credentials, or change secrets without explicit approval.
+- Write durable technical changes to the repository and commit them on the working branch. Record non-code decisions only in their approved knowledge-base location when one is available. Do not merge into `main`, deploy, publish, rotate credentials, or change secrets without explicit approval.
 
 ## Optional local enrichment
 
 If `SECOND_BRAIN_PATH` is set, the Claude and Codex hooks may print the local HOSHIDOU hub. It is optional, read-only enrichment. A missing, unset, or unreadable path must not prevent normal repository work.
 
-## Branch and merge rule (2026-09-03)
+## Branch and merge rule (2026-12-11)
 
-Collect development on the `dev` branch (create it from `main` if it does not exist). Ship by opening a pull request `dev` → `main`; **Yuki reviews and merges it**. Agents may merge verified feature-branch PRs into `dev` (checks green) without asking, but never merge into `main` — an instruction such as "no need to confirm" or "finish everything" covers work up to `dev` only. Do not merge release PRs opened by other sessions either. Merging into `main` is production release. Same rule as goyoka.
+Yuki's rule (2026-12-11): 「マージの決まりは本番に出るものだけ私が承認をしないといけない状態にしたいです。デブへのマージは PR 含めてやってよいです。本番に出すものだけ私の承認が必ず必要で、 CI もあるから承認だけでよくて、私が PR を手動で開かないといけないっていうのは全部外したいんだよね。」
+
+- Collect development on the `dev` branch (create it from `main` if it does not exist). Agents open pull requests into `dev` and merge them once the checks pass, without asking.
+- Agents also open the release pull request `dev` → `main` when verified work is ready to ship. Yuki never has to open a pull request by hand.
+- Merging into `main` is the production release and always needs Yuki's approval. Approval is Yuki merging the release PR, or Yuki's own message saying that this PR may be merged; the agent then merges it once CI is green. "No need to confirm" or "finish everything" covers `dev` only, and a release PR opened by another session needs the same approval.
+- PRs are opened under Yuki's GitHub account, so GitHub's Approve button does not work on them. The merge or Yuki's message is the approval.
